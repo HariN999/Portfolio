@@ -7,28 +7,28 @@ const Skills: React.FC = () => {
     {
       title: 'AI / ML / GenAI',
       icon: Cpu,
-      skills: ['PyTorch', 'Transformers', 'SentenceTransformers', 'NLP', 'LLM Applications', 'RAG', 'ChromaDB', 'LangChain', 'Groq API'],
+      skills: ['PyTorch', 'Transformers', 'SentenceTransformers', 'NLP', 'LLM Applications', 'RAG', 'ChromaDB', 'Embeddings', 'Semantic Search'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
     {
       title: 'Backend',
       icon: Wrench,
-      skills: ['Python', 'FastAPI', 'Flask', 'REST APIs', 'JWT Authentication'],
+      skills: ['Python', 'FastAPI', 'Pydantic', 'REST APIs', 'JWT Authentication'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
     {
-      title: 'Frontend',
+      title: 'Testing & delivery',
       icon: Code,
-      skills: ['React', 'Next.js', 'TypeScript', 'Vite', 'Tailwind CSS'],
+      skills: ['pytest', 'Git', 'GitHub Actions', 'Docker', 'CI/CD'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
     {
-      title: 'Databases / DevOps',
+      title: 'Data & storage',
       icon: Database,
-      skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Docker', 'Git & GitHub', 'Linux', 'Vercel', 'Render'],
+      skills: ['SQL', 'MongoDB', 'ChromaDB'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
@@ -53,7 +53,7 @@ const Skills: React.FC = () => {
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' }
+      transition: { duration: 0.5, ease: 'easeOut' as const }
     }
   };
 

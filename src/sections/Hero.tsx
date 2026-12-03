@@ -40,11 +40,11 @@ const Hero: React.FC = () => {
           </h1>
           
           <p className="text-xs sm:text-sm md:text-base font-bold text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto mb-4 tracking-widest font-mono uppercase">
-            AI Engineer — Backend Engineer — Software Engineer
+            Software Engineer | Python, Backend & AI/ML
           </p>
           
           <p className="text-base sm:text-lg text-zinc-650 dark:text-zinc-400 max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
-            Building AI applications, NLP pipelines, and scalable backend services using Python, FastAPI, React, and LLMs.
+            I build Python APIs for language processing and semantic search.
           </p>
         </motion.div>
 
@@ -55,10 +55,10 @@ const Hero: React.FC = () => {
           className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10"
         >
           <button
-            onClick={() => scrollToSection('contact')}
+            onClick={() => scrollToSection('projects')}
             className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-md shadow-blue-500/10 hover:shadow-blue-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-sm"
           >
-            Get In Touch
+            Explore projects
             <ArrowDown size={16} />
           </button>
 
@@ -83,23 +83,7 @@ const Hero: React.FC = () => {
           </a>
         </motion.div>
 
-        {/* Proof Metrics (Simplified Inline Metadata) */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex items-center justify-center gap-6 mb-8 text-sm"
-        >
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-blue-600 dark:text-blue-400 text-base font-display">8+</span>
-            <span className="text-zinc-550 dark:text-zinc-500 text-[10px] font-bold uppercase tracking-wider font-mono">Projects Built</span>
-          </div>
-          <span className="text-zinc-300 dark:text-zinc-800 select-none font-light">•</span>
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-blue-600 dark:text-blue-400 text-base font-display">8.89</span>
-            <span className="text-zinc-555 dark:text-zinc-500 text-[10px] font-bold uppercase tracking-wider font-mono">B.Tech CGPA</span>
-          </div>
-        </motion.div>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">Hyderabad, India</p>
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -110,7 +94,7 @@ const Hero: React.FC = () => {
           <button
             onClick={() => scrollToSection('about')}
             className="text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            aria-label="Scroll to about section"
+            aria-label="Scroll to About"
           >
             <ArrowDown size={28} />
           </button>

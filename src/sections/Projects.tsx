@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 
 interface Project {
   title: string;
+  highlight?: string;
   duration: string;
   description: string;
   technologies: string[];
@@ -17,8 +18,9 @@ const Projects: React.FC = () => {
   const projects: Project[] = [
     {
       title: 'Saaram — AI-Powered Telugu News Summarization & Speech Platform',
+      highlight: 'Presented at CIS 2026',
       duration: 'Jan – Apr 2026',
-      description: 'Built a production-deployed hybrid Telugu NLP news summarization platform combining morphology-aware TF-IDF, mT5 transformer models, and QLoRA fine-tuning. Implemented an adaptive routing engine matching articles to optimal inference paths, resource-aware fallbacks, neural text-to-speech, and rigorous evaluation/benchmarking on the XL-Sum dataset.',
+      description: 'Saaram summarizes Telugu news and reads it aloud. I evaluated five summarization configurations on 1,302 XL-Sum Telugu samples. Character n-gram TF-IDF improved ROUGE-2 by 26.6% over the word-level baseline.',
       technologies: ['FastAPI', 'React', 'Python', 'Transformers', 'Docker', 'GitHub Actions', 'Hugging Face Spaces', 'Vercel'],
       github: 'https://github.com/HariN999/Saaram-telugu-summarizer',
       demo: 'https://saaram-nlp.vercel.app/',
@@ -26,8 +28,9 @@ const Projects: React.FC = () => {
     },
     {
       title: 'ResearchCompass — AI Research Paper Analyzer',
+      highlight: '53 automated tests',
       duration: 'Personal Project',
-      description: 'Engineered a document intelligence service extracting text from multi-page PDF papers via PyMuPDF to run a semantic retrieval and RAG pipeline. Features SentenceTransformers vector search, ChromaDB indexing, and Groq/Llama for structured critiques and readiness scoring, exposed via FastAPI.',
+      description: 'ResearchCompass lets readers search and compare papers by meaning. The API splits PDFs by section, retrieves relevant passages with ChromaDB, and returns structured answers. I wrote 53 unit and integration tests with pytest.',
       technologies: ['Next.js', 'FastAPI', 'Python', 'Groq (Llama-3.3)', 'ChromaDB', 'PyMuPDF', 'Docker', 'GitHub Actions', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/HariN999/ResearchCompass',
       demo: 'https://research-compass-gray.vercel.app/',
@@ -35,8 +38,9 @@ const Projects: React.FC = () => {
     },
     {
       title: 'Smart-FAQ — Semantic Search Engine',
+      highlight: 'Semantic FAQ retrieval',
       duration: 'Personal Project',
-      description: 'Designed a semantic search system that contextually maps natural language queries to database resources. Implemented a FastAPI service that converts text questions to vector embeddings using SentenceTransformers, query matches using cosine similarity, and interfaces with a MongoDB database for document retrieval, protected by JWT admin authentication.',
+      description: 'Readers can find an FAQ even when their wording differs from the stored question. The FastAPI service ranks answers by embedding similarity, handles low-confidence matches, and protects administrative updates with JWT authentication.',
       technologies: ['FastAPI', 'React', 'MongoDB', 'SentenceTransformers', 'PyTorch', 'JWT Auth'],
       github: 'https://github.com/HariN999/Smart-FAQ',
       status: 'completed'
@@ -94,6 +98,97 @@ const Projects: React.FC = () => {
     }
   };
 
+  const renderCard = (project: Project, index: number) => (
+    <motion.div
+      key={project.title}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-5%' }}
+      transition={{ duration: 0.6, delay: index * 0.05 }}
+      className={`bg-white dark:bg-zinc-900/15 rounded-lg border overflow-hidden flex flex-col justify-between transition-all duration-300 ${
+        project.highlight
+          ? 'border-blue-500/20 dark:border-blue-500/20 hover:border-blue-500/40 hover:shadow-sm'
+          : 'border-zinc-200/60 dark:border-zinc-800/40 hover:border-blue-500/20 hover:shadow-sm'
+      }`}
+    >
+      <div className="p-6 sm:p-8 flex-grow">
+        {project.highlight && (
+          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-4 border border-blue-100/30 dark:border-blue-900/20">
+            <Star size={10} className="fill-current flex-shrink-0" />
+            {project.highlight}
+          </div>
+        )}
+
+        <div className="flex items-start justify-between gap-4 mb-3">
+          <div className="flex-1">
+            <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-1.5 font-display tracking-tight leading-snug">
+              {project.title}
+            </h3>
+            <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              <Calendar size={12} />
+              {project.duration}
+            </div>
+          </div>
+          <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest border inline-flex items-center gap-1 flex-shrink-0 leading-none h-fit ${getStatusColor(project.status)}`}>
+            <span className="w-1 h-1 rounded-full bg-current" />
+            {project.status}
+          </span>
+        </div>
+
+        <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans mb-6 text-sm max-w-none">
+          {project.description}
+        </p>
+
+        {/* Technologies */}
+        <div className="flex flex-wrap gap-1.5">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-0.5 bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200/40 dark:border-zinc-800/20 text-zinc-650 dark:text-zinc-400 rounded text-[10px] font-semibold"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom/Actions Bar */}
+      <div className="p-5 bg-zinc-50 dark:bg-zinc-900/20 border-t border-zinc-150/20 dark:border-zinc-800/30 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-xs font-bold uppercase tracking-wider shadow-sm"
+            >
+              <ExternalLink size={12} />
+              Demo
+            </a>
+          )}
+          {project.github && (
+            <div className="flex flex-col gap-1">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-zinc-805 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-xs font-bold uppercase tracking-wider border border-transparent"
+              >
+                <Github size={12} />
+                GitHub
+              </a>
+              {project.note && (
+                <span className="text-[9px] text-zinc-400 dark:text-zinc-500 italic pl-1">
+                  {project.note}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+
   return (
     <section id="projects" className="py-24 transition-colors duration-300 relative scroll-mt-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,107 +209,15 @@ const Projects: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto items-stretch">
-          {projects.map((project, index) => {
-            const isFlagship = index === 0 || index === 1 || index === 2 || index === 3;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.6, delay: index * 0.05 }}
-                className={`bg-white dark:bg-zinc-900/15 rounded-lg border overflow-hidden flex flex-col justify-between transition-all duration-300 ${
-                  isFlagship 
-                    ? 'border-blue-500/20 dark:border-blue-500/20 hover:border-blue-500/40 hover:shadow-sm' 
-                    : 'border-zinc-200/60 dark:border-zinc-800/40 hover:border-blue-500/20 hover:shadow-sm'
-                }`}
-              >
-                <div className="p-6 sm:p-8 flex-grow">
-                  {isFlagship && (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-4 border border-blue-100/30 dark:border-blue-900/20">
-                      <Star size={10} className="fill-current flex-shrink-0" />
-                      {index === 0 
-                        ? 'Presented at CIS 2026' 
-                        : index === 1 
-                        ? 'Featured · RAG / Document AI' 
-                        : index === 2 
-                        ? 'Featured · Semantic Search' 
-                        : 'Featured · Audio AI'}
-                    </div>
-                  )}
-
-                  <div className="flex items-start justify-between gap-4 mb-3">
-                    <div className="flex-1">
-                      <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-1.5 font-display tracking-tight leading-snug">
-                        {project.title}
-                      </h3>
-                      <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                        <Calendar size={12} />
-                        {project.duration}
-                      </div>
-                    </div>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest border inline-flex items-center gap-1 flex-shrink-0 leading-none h-fit ${getStatusColor(project.status)}`}>
-                      <span className="w-1 h-1 rounded-full bg-current" />
-                      {project.status}
-                    </span>
-                  </div>
-
-                  <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans mb-6 text-sm max-w-none">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200/40 dark:border-zinc-800/20 text-zinc-650 dark:text-zinc-400 rounded text-[10px] font-semibold"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom/Actions Bar */}
-                <div className="p-5 bg-zinc-50 dark:bg-zinc-900/20 border-t border-zinc-150/20 dark:border-zinc-800/30 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-xs font-bold uppercase tracking-wider shadow-sm"
-                      >
-                        <ExternalLink size={12} />
-                        Demo
-                      </a>
-                    )}
-                    {project.github && (
-                      <div className="flex flex-col gap-1">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-zinc-805 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-xs font-bold uppercase tracking-wider border border-transparent"
-                        >
-                          <Github size={12} />
-                          GitHub
-                        </a>
-                        {project.note && (
-                          <span className="text-[9px] text-zinc-400 dark:text-zinc-500 italic pl-1">
-                            {project.note}
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch">
+          {projects.filter(project => project.highlight).map(renderCard)}
         </div>
+        <details className="group max-w-7xl mx-auto mt-10">
+          <summary className="cursor-pointer py-3 font-display text-lg font-bold text-zinc-900 dark:text-white">More projects</summary>
+          <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {projects.filter(project => !project.highlight).map(renderCard)}
+          </div>
+        </details>
       </div>
     </section>
   );

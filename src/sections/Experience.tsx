@@ -21,14 +21,14 @@ const Experience: React.FC = () => {
     },
     {
       type: 'internship',
-      title: 'Full Stack Development (MERN Stack)',
+      title: 'MERN Stack Technical Training',
       institution: 'SmartInternz (Virtual Internship)',
       duration: 'May – Jul 2025',
       status: 'Completed',
       details: [
         'Built SocialeX, a MERN-based social platform with JWT auth, REST endpoints, and MongoDB.',
-        'Practiced Git-based collaborative workflows and agile development practices.',
-        'Completed structured project deliverables within a 2-month virtual development program.'
+        'Implemented real-time messaging with Socket.IO.',
+        'Completed cohort classes and practical assignments in full-stack development.'
       ],
       coursework: ['React', 'Node.js', 'MongoDB', 'Express.js', 'JWT', 'REST APIs'],
       certificate: 'https://skillwallet.smartinternz.com/certificate/virtual-internship/d203bbe1b9e242a034b376bafda15a99',

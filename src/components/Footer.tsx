@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
               Hariharan Narlakanti
             </h3>
             <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-sm font-sans">
-              AI Engineer & Backend Developer building NLP pipelines, LLM applications, and scalable backend services.
+              Software engineer focused on Python APIs, semantic search, and Telugu language applications.
             </p>
           </div>
 

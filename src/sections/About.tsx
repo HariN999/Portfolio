@@ -57,7 +57,7 @@ const About: React.FC = () => {
               className="prose prose-lg dark:prose-invert"
             >
               <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-lg font-normal font-sans">
-                I'm a Computer Science graduate focused on building AI-powered applications, NLP workflows, FastAPI services, LLM pipelines, and backend systems. I enjoy turning research ideas and machine learning concepts into deployable software systems with clean, modular architectures.
+                I graduated from Malla Reddy University in 2026 with a B.Tech in Computer Science and Engineering (AI & ML) and an 8.89/10 CGPA. My Telugu summarization project, Saaram, earned the university's Best Project Award. I presented the work at CIS 2026 at NIT Warangal.
               </p>
             </motion.div>
  
@@ -92,7 +92,7 @@ const About: React.FC = () => {
                   </h3>
                 </div>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed font-sans">
-                  AI Engineer, Backend Engineer, or Software Engineer roles focused on NLP workflows, LLM applications, RAG, agentic AI, and FastAPI/backend services.
+                  I'm looking for a software engineering role where I can build Python APIs, work with databases, and apply machine learning to search and language problems.
                 </p>
               </div>
             </motion.div>

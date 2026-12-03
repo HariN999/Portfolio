@@ -1,4 +1,3 @@
-import React from 'react';
 import { ThemeProvider } from './hooks/useTheme';
 import Header from './components/Header';
 import Hero from './sections/Hero';
@@ -19,8 +18,8 @@ function App() {
         <main>
           <Hero />
           <About />
-          <Skills />
           <Projects />
+          <Skills />
           <Experience />
           <Certifications />
           <Contact />
