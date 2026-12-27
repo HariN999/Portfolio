@@ -7,7 +7,7 @@ const Skills: React.FC = () => {
     {
       title: 'AI / ML / GenAI',
       icon: Cpu,
-      skills: ['PyTorch', 'Transformers', 'SentenceTransformers', 'NLP', 'LLM Applications', 'RAG', 'ChromaDB', 'Embeddings', 'Semantic Search'],
+      skills: ['Hugging Face Transformers', 'SentenceTransformers', 'mT5', 'TF-IDF', 'LoRA', 'ROUGE', 'NLP', 'RAG', 'Embeddings', 'Semantic Search'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
@@ -21,22 +21,22 @@ const Skills: React.FC = () => {
     {
       title: 'Testing & delivery',
       icon: Code,
-      skills: ['pytest', 'Git', 'GitHub Actions', 'Docker', 'CI/CD'],
+      skills: ['pytest', 'Git', 'GitHub Actions', 'Docker', 'Docker Compose', 'CI/CD'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
     {
-      title: 'Data & storage',
+      title: 'Data & frontend',
       icon: Database,
-      skills: ['SQL', 'MongoDB', 'ChromaDB'],
+      skills: ['SQL', 'MongoDB', 'ChromaDB', 'React', 'Next.js'],
       iconColor: 'text-blue-600 dark:text-blue-400',
       iconBg: 'bg-blue-50 dark:bg-blue-950/20'
     },
   ];
 
   const coreSkills = new Set([
-    'Python', 'FastAPI', 'Transformers', 'PyTorch', 'React', 'Docker',
-    'PostgreSQL', 'MongoDB', 'ChromaDB', 'Git & GitHub'
+    'Python', 'FastAPI', 'Hugging Face Transformers', 'SentenceTransformers',
+    'MongoDB', 'pytest', 'Docker Compose', 'React'
   ]);
 
   const containerVariants = {

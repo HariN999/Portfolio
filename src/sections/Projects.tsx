@@ -10,8 +10,9 @@ interface Project {
   technologies: string[];
   github?: string;
   demo?: string;
+  release?: string;
   note?: string;
-  status: 'completed' | 'deployed' | 'ongoing' | 'planned';
+  status: 'completed' | 'deployed' | 'ongoing' | 'planned' | 'released';
 }
 
 const Projects: React.FC = () => {
@@ -20,7 +21,7 @@ const Projects: React.FC = () => {
       title: 'Saaram — AI-Powered Telugu News Summarization & Speech Platform',
       highlight: 'Presented at CIS 2026',
       duration: 'Jan – Apr 2026',
-      description: 'Saaram summarizes Telugu news and reads it aloud. I evaluated five summarization configurations on 1,302 XL-Sum Telugu samples. Character n-gram TF-IDF improved ROUGE-2 by 26.6% over the word-level baseline.',
+      description: 'Co-developed a Telugu news summarization and speech platform with adaptive routing between morphology-aware TF-IDF and mT5. I evaluated five configurations on 1,302 XL-Sum Telugu samples. Character n-gram TF-IDF improved ROUGE-2 by 26.6% relative to the word-level TF-IDF baseline.',
       technologies: ['FastAPI', 'React', 'Python', 'Transformers', 'Docker', 'GitHub Actions', 'Hugging Face Spaces', 'Vercel'],
       github: 'https://github.com/HariN999/Saaram-telugu-summarizer',
       demo: 'https://saaram-nlp.vercel.app/',
@@ -30,20 +31,21 @@ const Projects: React.FC = () => {
       title: 'ResearchCompass — AI Research Paper Analyzer',
       highlight: '53 automated tests',
       duration: 'Personal Project',
-      description: 'ResearchCompass lets readers search and compare papers by meaning. The API splits PDFs by section, retrieves relevant passages with ChromaDB, and returns structured answers. I wrote 53 unit and integration tests with pytest.',
+      description: 'Built a research PDF analyzer with section-aware chunking and multi-query RAG. It retrieves evidence with ChromaDB, cites pages and sections, and validates structured responses with Pydantic. The project includes 53 pytest unit and integration tests.',
       technologies: ['Next.js', 'FastAPI', 'Python', 'Groq (Llama-3.3)', 'ChromaDB', 'PyMuPDF', 'Docker', 'GitHub Actions', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/HariN999/ResearchCompass',
       demo: 'https://research-compass-gray.vercel.app/',
       status: 'deployed'
     },
     {
-      title: 'Smart-FAQ — Semantic Search Engine',
-      highlight: 'Semantic FAQ retrieval',
-      duration: 'Personal Project',
-      description: 'Readers can find an FAQ even when their wording differs from the stored question. The FastAPI service ranks answers by embedding similarity, handles low-confidence matches, and protects administrative updates with JWT authentication.',
-      technologies: ['FastAPI', 'React', 'MongoDB', 'SentenceTransformers', 'PyTorch', 'JWT Auth'],
-      github: 'https://github.com/HariN999/Smart-FAQ',
-      status: 'completed'
+      title: 'IntelliFAQ — Self-Hosted FAQ Platform',
+      highlight: 'Open-source v1.0.0 release',
+      duration: 'Dec 2026',
+      description: 'Released a free, MIT-licensed FAQ platform with local semantic search, administrator-approved answers, and project isolation. Built embeddable widgets and packaged the app with Docker Compose. Release-commit CI passed 124 backend tests, and installation, persistence, backup and restore, and credential recovery were verified.',
+      technologies: ['FastAPI', 'React', 'MongoDB', 'SentenceTransformers', 'Docker Compose', 'GitHub Actions'],
+      github: 'https://github.com/HariN999/IntelliFAQ',
+      release: 'https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0',
+      status: 'released'
     },
     {
       title: 'VoiceVibes AI — Vocal Emotion Analytics Dashboard',
@@ -92,6 +94,7 @@ const Projects: React.FC = () => {
     switch (status) {
       case 'completed':
       case 'deployed':
+      case 'released':
         return 'bg-emerald-50/50 dark:bg-emerald-950/10 text-emerald-700 dark:text-emerald-400 border-emerald-200/30 dark:border-emerald-900/20';
       default:
         return 'bg-zinc-50 dark:bg-zinc-900/30 text-zinc-600 dark:text-zinc-400 border-zinc-200/40 dark:border-zinc-800/20';
@@ -155,15 +158,15 @@ const Projects: React.FC = () => {
       {/* Bottom/Actions Bar */}
       <div className="p-5 bg-zinc-50 dark:bg-zinc-900/20 border-t border-zinc-150/20 dark:border-zinc-800/30 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {project.demo && (
+          {(project.demo || project.release) && (
             <a
-              href={project.demo}
+              href={project.demo ?? project.release}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-xs font-bold uppercase tracking-wider shadow-sm"
             >
               <ExternalLink size={12} />
-              Demo
+              {project.release ? 'Release' : 'Demo'}
             </a>
           )}
           {project.github && (
@@ -204,7 +207,7 @@ const Projects: React.FC = () => {
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mx-auto rounded-full mb-6"></div>
             <p className="text-sm sm:text-base text-zinc-650 dark:text-zinc-400 max-w-2xl mx-auto font-sans leading-relaxed">
-              Engineering core services, machine learning APIs, semantic search engines, and real-time backend systems.
+              A Telugu NLP research project, a research paper analysis app, and a self-hosted FAQ platform.
             </p>
           </motion.div>
         </div>
