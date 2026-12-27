@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, Calendar, Star } from 'lucide-react';
+import { ExternalLink, Github, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Project {
@@ -19,9 +19,9 @@ const Projects: React.FC = () => {
   const projects: Project[] = [
     {
       title: 'Saaram — AI-Powered Telugu News Summarization & Speech Platform',
-      highlight: 'Presented at CIS 2026',
+      highlight: '1,302 Telugu samples evaluated',
       duration: 'Jan – Apr 2026',
-      description: 'Co-developed a Telugu news summarization and speech platform with adaptive routing between morphology-aware TF-IDF and mT5. I evaluated five configurations on 1,302 XL-Sum Telugu samples. Character n-gram TF-IDF improved ROUGE-2 by 26.6% relative to the word-level TF-IDF baseline.',
+      description: 'Co-developed a Telugu news summarization and speech platform with adaptive routing between morphology-aware TF-IDF and mT5. I evaluated five configurations on 1,302 XL-Sum Telugu samples. Character n-gram TF-IDF improved ROUGE-2 by 26.6% relative to the word-level TF-IDF baseline. Presented at CIS 2026.',
       technologies: ['FastAPI', 'React', 'Python', 'Transformers', 'Docker', 'GitHub Actions', 'Hugging Face Spaces', 'Vercel'],
       github: 'https://github.com/HariN999/Saaram-telugu-summarizer',
       demo: 'https://saaram-nlp.vercel.app/',
@@ -39,7 +39,7 @@ const Projects: React.FC = () => {
     },
     {
       title: 'IntelliFAQ — Self-Hosted FAQ Platform',
-      highlight: 'Open-source v1.0.0 release',
+      highlight: 'v1.0.0 released',
       duration: 'Dec 2026',
       description: 'Released a free, MIT-licensed FAQ platform with local semantic search, administrator-approved answers, and project isolation. Built embeddable widgets and packaged the app with Docker Compose. Release-commit CI passed 124 backend tests, and installation, persistence, backup and restore, and credential recovery were verified.',
       technologies: ['FastAPI', 'React', 'MongoDB', 'SentenceTransformers', 'Docker Compose', 'GitHub Actions'],
@@ -116,10 +116,9 @@ const Projects: React.FC = () => {
     >
       <div className="p-6 sm:p-8 flex-grow">
         {project.highlight && (
-          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-4 border border-blue-100/30 dark:border-blue-900/20">
-            <Star size={10} className="fill-current flex-shrink-0" />
+          <p className="mb-4 border-l-2 border-blue-500 pl-3 font-display text-sm font-semibold text-blue-700 dark:text-blue-300">
             {project.highlight}
-          </div>
+          </p>
         )}
 
         <div className="flex items-start justify-between gap-4 mb-3">
