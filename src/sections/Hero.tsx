@@ -79,19 +79,11 @@ const Hero: React.FC = () => {
             className="w-full sm:w-auto px-8 py-3.5 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900/50 font-semibold rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-sm"
           >
             <Download size={16} />
-            Software Engineering Resume
+            Resume
           </a>
         </motion.div>
 
         <p className="text-sm text-zinc-600 dark:text-zinc-400">Hyderabad, India · Available to start immediately</p>
-        <a
-          href="/Hariharan_Narlakanti_Applied_AI_Engineer.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300"
-        >
-          Applied AI Resume
-        </a>
 
         <motion.div
           initial={{ opacity: 0 }}
